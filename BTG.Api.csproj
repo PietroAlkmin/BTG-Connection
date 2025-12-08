@@ -11,4 +11,12 @@
     <PackageReference Include="Scalar.AspNetCore" Version="2.11.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Excluir a pasta Web do build da API -->
+    <Compile Remove="Web\**" />
+    <Content Remove="Web\**" />
+    <EmbeddedResource Remove="Web\**" />
+    <None Remove="Web\**" />
+  </ItemGroup>
+
 </Project>

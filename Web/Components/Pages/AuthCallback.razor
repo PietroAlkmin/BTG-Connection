@@ -1,0 +1,78 @@
+@page "/auth/callback"
+@using BTG.Web.Services
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<PageTitle>Autenticando...</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            @if (isProcessing)
+            {
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Processando...</span>
+                </div>
+                <h3>Processando autenticação...</h3>
+                <p class="text-muted">Aguarde enquanto validamos suas credenciais</p>
+            }
+            else if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <h4 class="alert-heading">Erro na autenticação</h4>
+                    <p>@errorMessage</p>
+                </div>
+                <button class="btn btn-primary" @onclick="@(() => Navigation.NavigateTo("/login"))">
+                    Voltar para Login
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "code")]
+    public string? Code { get; set; }
+
+    private bool isProcessing = true;
+    private string? errorMessage;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(Code))
+                {
+                    errorMessage = "Código de autorização não encontrado";
+                    isProcessing = false;
+                    StateHasChanged();
+                    return;
+                }
+
+                // Troca o código pelo token
+                var success = await AuthService.ExchangeCodeForTokenAsync(Code);
+
+                if (success)
+                {
+                    // Redireciona para a página de contas
+                    Navigation.NavigateTo("/accounts", forceLoad: true);
+                }
+                else
+                {
+                    errorMessage = "Falha ao obter token de acesso";
+                    isProcessing = false;
+                    StateHasChanged();
+                }
+            }
+            catch (Exception ex)
+            {
+                errorMessage = $"Erro: {ex.Message}";
+                isProcessing = false;
+                StateHasChanged();
+            }
+        }
+    }
+}

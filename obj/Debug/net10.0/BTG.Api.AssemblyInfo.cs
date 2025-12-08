@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BTG.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a0fe47e3d209800420f14beaf3df50a35e07e49")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9afc309596563e4a07a80dfec3ad1cd0fb5a405b")]
 [assembly: System.Reflection.AssemblyProductAttribute("BTG.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BTG.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

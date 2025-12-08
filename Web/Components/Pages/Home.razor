@@ -1,0 +1,20 @@
+﻿@page "/"
+@using BTG.Web.Services
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+<PageTitle>Home</PageTitle>
+
+@if (AuthService.IsAuthenticated)
+{
+    <h1>Bem-vindo! </h1>
+    <p>Você está autenticado. <a href="/accounts">Ver Contas</a></p>
+}
+else
+{
+    <div class="container mt-5 text-center">
+        <h1> BTG Banking</h1>
+        <p class="lead">Acesse suas contas e extratos bancários do BTG Pactual</p>
+        <a href="/login" class="btn btn-primary btn-lg">Fazer Login</a>
+    </div>
+}
