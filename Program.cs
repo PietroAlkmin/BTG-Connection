@@ -10,6 +10,9 @@ builder.Services.Configure<BtgOAuthSettings>(builder.Configuration.GetSection("B
 // Registrar HttpClient e BtgOAuthService
 builder.Services.AddHttpClient<IBtgOAuthService, BtgOAuthService>();
 
+// Registrar HttpClient e BtgBankingService
+builder.Services.AddHttpClient<IBtgBankingService, BtgBankingService>();
+
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
